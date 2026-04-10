@@ -1,16 +1,17 @@
 const express = require('express');
 const path = require('path');
 
-const app = express();
-const PORT = 3000;
+const app = express(); // ✅ create app FIRST
+
+const PORT = process.env.PORT || 3000;
 
 // allow JSON requests
 app.use(express.json());
 
-// serve static files (VERY IMPORTANT)
+// serve static files
 app.use(express.static(__dirname));
 
-// force homepage to load index.html
+// homepage
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
@@ -41,6 +42,7 @@ app.post('/api/book', (req, res) => {
   });
 });
 
+// start server ONLY ONCE
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
